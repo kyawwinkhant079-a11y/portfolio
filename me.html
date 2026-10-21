@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kyaw Win Khant — Full-Stack Developer & DevOps Engineer</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        surface: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            800: '#0b0f17',
+                            900: '#05070a',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts, Lucide Icons & FontAwesome Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- GSAP & ScrollTrigger CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+        /* Dark Mode Glass Styling */
+        .dark .f-glass {
+            background: rgba(11, 15, 23, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .dark .f-card {
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .dark .f-card:hover {
+            border-color: rgba(56, 189, 248, 0.4);
+            box-shadow: 0 10px 30px -10px rgba(56, 189, 248, 0.15);
+        }
+
+        .dark .mesh-gradient {
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(56, 189, 248, 0.15) 0px, transparent 50%),
+                radial-gradient(at 50% 100%, rgba(168, 85, 247, 0.12) 0px, transparent 50%);
+        }
+
+        .dark .bg-grid-pattern {
+            background-size: 32px 32px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+
+        /* Light Mode Glass & Styling */
+        .f-glass {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .f-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .f-card:hover {
+            border-color: rgba(14, 165, 233, 0.4);
+            box-shadow: 0 10px 30px -10px rgba(14, 165, 233, 0.15);
+        }
+
+        .mesh-gradient {
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.08) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(56, 189, 248, 0.08) 0px, transparent 50%),
+                radial-gradient(at 50% 100%, rgba(168, 85, 247, 0.06) 0px, transparent 50%);
+        }
+
+        .bg-grid-pattern {
+            background-size: 32px 32px;
+            background-image: 
+                linear-gradient(to right, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+        }
+
+        /* Real Production Project Highlight Glowing Border */
+        .real-project-card {
+            position: relative;
+        }
+
+        .dark .real-project-card {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.85), rgba(30, 41, 59, 0.65));
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            box-shadow: 0 0 25px -5px rgba(56, 189, 248, 0.2);
+        }
+
+        .real-project-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(240, 249, 255, 0.8));
+            border: 1px solid rgba(14, 165, 233, 0.35);
+            box-shadow: 0 0 25px -5px rgba(14, 165, 233, 0.15);
+        }
+
+        /* Mobile Drawer Smooth Transition */
+        #mobile-menu {
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        #mobile-menu-content {
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+    </style>
+</head>
+<body class="bg-surface-50 dark:bg-surface-900 text-slate-800 dark:text-slate-100 font-sans antialiased relative min-h-screen mesh-gradient bg-grid-pattern overflow-x-hidden selection:bg-sky-500/30 selection:text-sky-600 dark:selection:text-sky-200 transition-colors duration-300">
+
+    <!-- Header Navigation -->
+    <header class="fixed top-0 inset-x-0 z-50 border-b border-slate-200/80 dark:border-slate-800/60 f-glass">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center space-x-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-500 via-indigo-500 to-purple-500 p-[1px] shadow-lg shadow-sky-500/10 group-hover:shadow-sky-500/25 transition">
+                    <div class="w-full h-full bg-white dark:bg-slate-950 rounded-[11px] flex items-center justify-center font-black text-slate-900 dark:text-white text-xs tracking-wider">
+                        KWK
+                    </div>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-bold tracking-tight text-sm text-slate-900 dark:text-white group-hover:text-sky-500 dark:group-hover:text-sky-400 transition">Kyaw Win Khant</span>
+                    <span class="text-[10px] font-mono text-slate-500 dark:text-slate-400">Full-Stack & DevOps</span>
+                </div>
+            </a>
+            
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center space-x-1 bg-slate-200/50 dark:bg-slate-900/60 p-1.5 rounded-full border border-slate-300/50 dark:border-slate-800/80">
+                <a href="#about" class="px-5 py-2 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white rounded-full hover:bg-slate-200 dark:hover:bg-slate-800/60 transition">About</a>
+                <a href="#skills" class="px-5 py-2 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white rounded-full hover:bg-slate-200 dark:hover:bg-slate-800/60 transition">Skills</a>
+                <a href="#projects" class="px-5 py-2 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white rounded-full hover:bg-slate-200 dark:hover:bg-slate-800/60 transition">Projects</a>
+            </nav>
+
+            <div class="flex items-center space-x-3">
+                <!-- Dark / Light Theme Toggle Button -->
+                <button id="theme-toggle" aria-label="Toggle Theme" class="p-2.5 rounded-full bg-slate-200/60 dark:bg-slate-800/60 border border-slate-300/60 dark:border-slate-700/60 text-slate-700 dark:text-slate-300 hover:text-sky-500 dark:hover:text-sky-400 transition">
+                    <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+                    <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+                </button>
+
+                <!-- Desktop CTA -->
+                <a href="#contact" class="hidden sm:inline-flex relative items-center justify-center p-0.5 overflow-hidden text-xs font-semibold rounded-full group bg-gradient-to-br from-sky-500 to-indigo-600 text-white shadow-lg shadow-sky-500/20">
+                    <span class="relative px-5 py-2.5 transition-all ease-in duration-75 bg-slate-900 dark:bg-slate-950 rounded-full group-hover:bg-opacity-0">
+                        Get in Touch
+                    </span>
+                </a>
+
+                <!-- Mobile Menu Button Hamburger -->
+                <button id="mobile-menu-btn" aria-label="Open Mobile Menu" class="md:hidden p-2.5 rounded-full bg-slate-200/60 dark:bg-slate-800/60 border border-slate-300/60 dark:border-slate-700/60 text-slate-800 dark:text-slate-200">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer Overlay (Slides from Right) -->
+    <div id="mobile-menu" class="fixed inset-0 z-50 opacity-0 pointer-events-none invisible transition-all duration-300">
+        <div id="mobile-menu-backdrop" class="absolute inset-0 bg-slate-950/60 backdrop-blur-sm"></div>
+        <div id="mobile-menu-content" class="absolute top-0 right-0 h-full w-4/5 max-w-xs bg-white dark:bg-slate-950 border-l border-slate-200 dark:border-slate-800 p-6 flex flex-col justify-between translate-x-full shadow-2xl">
+            <div>
+                <div class="flex items-center justify-between pb-6 border-b border-slate-200 dark:border-slate-800">
+                    <span class="font-bold text-slate-900 dark:text-white text-sm">Navigation</span>
+                    <button id="mobile-menu-close" aria-label="Close Menu" class="p-2 text-slate-500 hover:text-slate-900 dark:hover:text-white rounded-lg">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                <nav class="flex flex-col space-y-3 mt-6">
+                    <a href="#about" class="mobile-nav-link px-4 py-3 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900 font-medium text-sm flex items-center space-x-3">
+                        <i data-lucide="user" class="w-4 h-4 text-sky-500"></i>
+                        <span>About</span>
+                    </a>
+                    <a href="#skills" class="mobile-nav-link px-4 py-3 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900 font-medium text-sm flex items-center space-x-3">
+                        <i data-lucide="code" class="w-4 h-4 text-indigo-500"></i>
+                        <span>Skills</span>
+                    </a>
+                    <a href="#projects" class="mobile-nav-link px-4 py-3 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900 font-medium text-sm flex items-center space-x-3">
+                        <i data-lucide="folder-git-2" class="w-4 h-4 text-purple-500"></i>
+                        <span>Projects</span>
+                    </a>
+                    <a href="#contact" class="mobile-nav-link px-4 py-3 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900 font-medium text-sm flex items-center space-x-3">
+                        <i data-lucide="send" class="w-4 h-4 text-emerald-500"></i>
+                        <span>Contact</span>
+                    </a>
+                </nav>
+            </div>
+            
+            <div class="pt-6 border-t border-slate-200 dark:border-slate-800">
+                <a href="https://t.me/kwin899" target="_blank" class="w-full py-3 bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-semibold text-xs rounded-xl flex items-center justify-center space-x-2">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                    <span>Contact via Telegram</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section with Professional Typography and Balanced White Space -->
+    <section id="about" class="pt-32 sm:pt-40 pb-20 sm:pb-28 px-6 max-w-6xl mx-auto min-h-screen flex items-center">
+        <div class="w-full gsap-hero">
+            
+            <!-- Status Badge -->
+            <div class="inline-flex items-center space-x-2.5 px-4 py-2 rounded-full f-glass border-slate-300/70 dark:border-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300 mb-8 shadow-sm">
+                <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                </span>
+                <span class="font-mono tracking-wide text-slate-600 dark:text-slate-400">IT Major Student | Co-Founder & Full-Stack Developer</span>
+            </div>
+            
+            <!-- Main Headline -->
+            <h1 class="text-4xl sm:text-6xl md:text-7xl font-black text-slate-900 dark:text-white tracking-tight leading-[1.12] mb-8">
+                Kyaw Win Khant <br class="hidden sm:inline"/>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-500 via-indigo-500 to-purple-500 dark:from-sky-400 dark:via-indigo-400 dark:to-purple-400">
+                    Full-Stack & DevOps Engineer
+                </span>
+            </h1>
+            
+            <!-- Professional Hero Paragraph Design (Typography & Micro-Hierarchy) -->
+            <div class="max-w-3xl space-y-4 mb-12 text-slate-600 dark:text-slate-300">
+                <p class="text-lg sm:text-xl font-medium leading-relaxed text-slate-800 dark:text-slate-200">
+                    Driven by deep logical thinking and architectural precision, I specialize in building end-to-end web applications, native mobile experiences, and scalable cloud infrastructure.
+                </p>
+                <p class="text-base sm:text-lg font-normal leading-relaxed text-slate-600 dark:text-slate-400">
+                    My core expertise spans custom backends with <span class="font-semibold text-slate-900 dark:text-slate-200">Node.js, Express</span>, and <span class="font-semibold text-slate-900 dark:text-slate-200">PHP MVC</span>, native Android development in <span class="font-semibold text-slate-900 dark:text-slate-200">Java</span>, and containerized deployment workflows using <span class="font-semibold text-slate-900 dark:text-slate-200">Docker, Nginx,</span> and <span class="font-semibold text-slate-900 dark:text-slate-200">Kubernetes</span>.
+                </p>
+            </div>
+            
+            <!-- CTA Buttons -->
+            <div class="flex flex-wrap items-center gap-4">
+                <a href="#projects" class="px-7 py-3.5 bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-semibold text-sm rounded-2xl hover:opacity-95 transition shadow-lg shadow-sky-500/25 flex items-center space-x-2 group">
+                    <span>Explore My Work</span>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                </a>
+                <a href="#contact" class="px-7 py-3.5 f-glass text-slate-700 dark:text-slate-300 font-semibold text-sm rounded-2xl hover:bg-slate-200/70 dark:hover:bg-slate-800/80 transition flex items-center space-x-2 border border-slate-300/80 dark:border-slate-800">
+                    <i data-lucide="message-square" class="w-4 h-4 text-sky-500"></i>
+                    <span>Contact Details</span>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section id="skills" class="py-24 px-6 max-w-6xl mx-auto">
+        <div class="mb-14 gsap-skill-header">
+            <span class="text-xs font-mono font-semibold uppercase tracking-widest text-sky-500 dark:text-sky-400">Technical Expertise</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-1">Skills & Tooling</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="f-card p-8 rounded-3xl gsap-skill-card flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-500 dark:text-sky-400 mb-6">
+                        <i data-lucide="server"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Backend & Databases</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6">Custom MVC structures, real-time WebSocket communication, and relational databases.</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1 bg-slate-200/80 dark:bg-slate-900/80 border border-slate-300 dark:border-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs rounded-lg">PHP (Custom MVC)</span>
+                    <span class="px-3 py-1 bg-slate-200/80 dark:bg-slate-900/80 border border-slate-300 dark:border-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs rounded-lg">Node.js</span>
+                    <span class="px-3 py-1 bg-slate-200/80 dark:bg-slate-900/80 border border-slate-300 dark:border-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs rounded-lg">Express.js</span>
+                    <span class="px-3 py-1 bg-slate-200/80 dark:bg-slate-900/80 border border-slate-300 dark:border-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs rounded-lg">MySQL</span>
+                    <span class="px-3 py-1 bg-slate-200/80 dark:bg-slate-900/80 border border-slate-300 dark:border-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs rounded-lg">Socket.io</span>
+                    <span class="px-3 py-1 bg-slate-200/80 dark:bg-slate-900/80 border border-slate-300 dark:border-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs rounded-lg">Python Basics</span>
+                </div>
+            </div>
+
+            <div class="f-card p-8 rounded-3xl gsap-skill-card flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-500 dark:text-indigo-400 mb-6">
+                        <i data-lucide="smartphone"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Frontend & Native Mobile</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6">Native Android mobile development and responsive UI interfaces.</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1 bg-slate-200/80 dark:bg-slate-900/80 border border-slate-300 dark:border-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs rounded-lg">Android (Java)</span>
+                    <span class="px-3 py-1 bg-slate-200/80 dark:bg-slate-900/80 border border-slate-300 dark:border-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs rounded-lg">XML Layouts</span>
+                    <span class="px-3 py-1 bg-slate-200/80 dark:bg-slate-900/80 border border-slate-300 dark:border-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs rounded-lg">Retrofit & OkHttp</span>
+                    <span class="px-3 py-1 bg-slate-200/80 dark:bg-slate-900/80 border border-slate-300 dark:border-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs rounded-lg">Room DB</span>
+                    <span class="px-3 py-1 bg-slate-200/80 dark:bg-slate-900/80 border border-slate-300 dark:border-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs rounded-lg">Tailwind CSS</span>
+                    <span class="px-3 py-1 bg-slate-200/80 dark:bg-slate-900/80 border border-slate-300 dark:border-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs rounded-lg">React Native</span>
+                </div>
+            </div>
+
+            <div class="f-card p-8 rounded-3xl gsap-skill-card flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-500 dark:text-purple-400 mb-6">
+                        <i data-lucide="container"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">DevOps & System Admin</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6">Container orchestration, shell automation, and infrastructure deployment.</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1 bg-slate-200/80 dark:bg-slate-900/80 border border-slate-300 dark:border-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs rounded-lg">Linux (Ubuntu WSL)</span>
+                    <span class="px-3 py-1 bg-slate-200/80 dark:bg-slate-900/80 border border-slate-300 dark:border-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs rounded-lg">Docker</span>
+                    <span class="px-3 py-1 bg-slate-200/80 dark:bg-slate-900/80 border border-slate-300 dark:border-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs rounded-lg">GitHub Actions</span>
+                    <span class="px-3 py-1 bg-slate-200/80 dark:bg-slate-900/80 border border-slate-300 dark:border-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs rounded-lg">Nginx</span>
+                    <span class="px-3 py-1 bg-slate-200/80 dark:bg-slate-900/80 border border-slate-300 dark:border-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs rounded-lg">Terraform</span>
+                    <span class="px-3 py-1 bg-slate-200/80 dark:bg-slate-900/80 border border-slate-300 dark:border-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs rounded-lg">Minikube / K8s</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 px-6 max-w-6xl mx-auto">
+        <div class="mb-14 gsap-project-header">
+            <span class="text-xs font-mono font-semibold uppercase tracking-widest text-sky-500 dark:text-sky-400">Featured Portfolio</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-1">Projects & Live Implementations</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            
+            <!-- Real Production Project 1: Event Ticket QR Verification System -->
+            <div class="f-card real-project-card p-8 rounded-3xl gsap-project-card group hover:-translate-y-1 transition-all duration-300">
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center space-x-2">
+                        <span class="px-3 py-1 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 rounded-full font-mono text-xs font-bold flex items-center gap-1.5">
+                            <span class="relative flex h-2 w-2">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                            </span>
+                            Live Production Project
+                        </span>
+                    </div>
+                    <i data-lucide="arrow-up-right" class="w-5 h-5 text-slate-400 group-hover:text-sky-500 transition"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-3 group-hover:text-sky-500 dark:group-hover:text-sky-400 transition">Event QR Ticket System</h3>
+                <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-8">
+                    An active real-world verification engine featuring sequential single-use ticket QR generation, fast mobile barcode scanner verification, single-scan validation logic, and automated real-time transaction logging to MySQL database.
+                </p>
+                <div class="flex flex-wrap gap-2 border-t border-slate-200 dark:border-slate-800/80 pt-6">
+                    <span class="text-xs font-mono text-slate-600 dark:text-slate-400">PHP (Backend)</span>
+                    <span class="text-xs font-mono text-slate-400 dark:text-slate-600">•</span>
+                    <span class="text-xs font-mono text-slate-600 dark:text-slate-400">JavaScript Scanner</span>
+                    <span class="text-xs font-mono text-slate-400 dark:text-slate-600">•</span>
+                    <span class="text-xs font-mono text-slate-600 dark:text-slate-400">MySQL Engine</span>
+                </div>
+            </div>
+
+            <!-- Real Production Project 2: Golden Myanmar Alliance (GMA) Corporate Website -->
+            <div class="f-card real-project-card p-8 rounded-3xl gsap-project-card group hover:-translate-y-1 transition-all duration-300">
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center space-x-2">
+                        <span class="px-3 py-1 bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/30 rounded-full font-mono text-xs font-bold flex items-center gap-1.5">
+                            <span class="relative flex h-2 w-2">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2 w-2 bg-sky-500"></span>
+                            </span>
+                            In Real Use Now
+                        </span>
+                    </div>
+                    <i data-lucide="arrow-up-right" class="w-5 h-5 text-slate-400 group-hover:text-sky-500 transition"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-3 group-hover:text-sky-500 dark:group-hover:text-sky-400 transition">GMA Corporate Portal</h3>
+                <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-8">
+                    A live client platform built for Golden Myanmar Alliance featuring modern Glassmorphism aesthetics, dynamic routing, high-performance web optimization, and custom backend management tools tailored for operational corporate use.
+                </p>
+                <div class="flex flex-wrap gap-2 border-t border-slate-200 dark:border-slate-800/80 pt-6">
+                    <span class="text-xs font-mono text-slate-600 dark:text-slate-400">Tailwind CSS</span>
+                    <span class="text-xs font-mono text-slate-400 dark:text-slate-600">•</span>
+                    <span class="text-xs font-mono text-slate-600 dark:text-slate-400">JavaScript</span>
+                    <span class="text-xs font-mono text-slate-400 dark:text-slate-600">•</span>
+                    <span class="text-xs font-mono text-slate-600 dark:text-slate-400">PHP Custom Framework</span>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="f-card p-8 rounded-3xl gsap-project-card group hover:-translate-y-1 transition-all duration-300">
+                <div class="flex items-center justify-between mb-6">
+                    <span class="px-3 py-1 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 rounded-full font-mono text-xs">Real-Time Messaging</span>
+                    <i data-lucide="arrow-up-right" class="w-5 h-5 text-slate-400 group-hover:text-sky-500 transition"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-3 group-hover:text-sky-500 dark:group-hover:text-sky-400 transition">Real-Time Chat Engine</h3>
+                <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-8">
+                    WebSocket-powered messaging application supporting public channels and private communication built with Node.js, Express, and Socket.io.
+                </p>
+                <div class="flex flex-wrap gap-2 border-t border-slate-200 dark:border-slate-800/80 pt-6">
+                    <span class="text-xs font-mono text-slate-600 dark:text-slate-400">Node.js</span>
+                    <span class="text-xs font-mono text-slate-400 dark:text-slate-600">•</span>
+                    <span class="text-xs font-mono text-slate-600 dark:text-slate-400">Express.js</span>
+                    <span class="text-xs font-mono text-slate-400 dark:text-slate-600">•</span>
+                    <span class="text-xs font-mono text-slate-600 dark:text-slate-400">Socket.io</span>
+                </div>
+            </div>
+
+            <!-- Project 4 -->
+            <div class="f-card p-8 rounded-3xl gsap-project-card group hover:-translate-y-1 transition-all duration-300">
+                <div class="flex items-center justify-between mb-6">
+                    <span class="px-3 py-1 bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20 rounded-full font-mono text-xs">Mobile App</span>
+                    <i data-lucide="arrow-up-right" class="w-5 h-5 text-slate-400 group-hover:text-sky-500 transition"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-3 group-hover:text-sky-500 dark:group-hover:text-sky-400 transition">Smart POS System</h3>
+                <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-8">
+                    Native Android Point of Sale application managing inventory distribution, transaction processing, and local Room DB to PHP REST API synchronization.
+                </p>
+                <div class="flex flex-wrap gap-2 border-t border-slate-200 dark:border-slate-800/80 pt-6">
+                    <span class="text-xs font-mono text-slate-600 dark:text-slate-400">Android (Java)</span>
+                    <span class="text-xs font-mono text-slate-400 dark:text-slate-600">•</span>
+                    <span class="text-xs font-mono text-slate-400 dark:text-slate-600">Room DB</span>
+                    <span class="text-xs font-mono text-slate-400 dark:text-slate-600">•</span>
+                    <span class="text-xs font-mono text-slate-600 dark:text-slate-400">PHP REST API</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 px-6 max-w-6xl mx-auto mb-10">
+        <div class="f-glass p-10 sm:p-16 rounded-[2.5rem] text-center max-w-3xl mx-auto gsap-contact border border-slate-300/80 dark:border-slate-800">
+            <h2 class="text-3xl sm:text-5xl font-extrabold text-slate-900 dark:text-white mb-4">Let's connect & build.</h2>
+            <p class="text-slate-600 dark:text-slate-400 mb-10 leading-relaxed text-base">
+                Feel free to reach out directly via Telegram or Email for software agency collaborations, custom engineering, or DevOps roles.
+            </p>
+            
+            <!-- Direct Contacts Only -->
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                <!-- Telegram Contact -->
+                <a href="https://t.me/kwin899" target="_blank" class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-bold rounded-2xl hover:opacity-90 transition shadow-lg shadow-sky-500/20 inline-flex items-center justify-center space-x-3">
+                    <i data-lucide="send" class="w-5 h-5"></i>
+                    <span>Telegram: @kwin899</span>
+                </a>
+
+                <!-- Direct Email Display -->
+                <a href="mailto:kyawwinkhant079@gmail.com" class="w-full sm:w-auto px-8 py-4 bg-slate-200/80 dark:bg-slate-800 text-slate-900 dark:text-white font-bold rounded-2xl hover:bg-slate-300 dark:hover:bg-slate-700 transition border border-slate-300 dark:border-slate-700 inline-flex items-center justify-center space-x-3 font-mono text-sm">
+                    <i data-lucide="mail" class="w-5 h-5 text-sky-500"></i>
+                    <span>kyawwinkhant079@gmail.com</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Professional Footer (Updated for Light & Dark Mode Compatibility) -->
+    <footer class="relative z-10 border-t border-slate-200/80 dark:border-slate-800/60 bg-white/80 dark:bg-surface-900/80 backdrop-blur-xl mt-auto transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-6 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+                
+                <!-- Col 1: Brand & Bio -->
+                <div class="md:col-span-2 space-y-4">
+                    <div class="text-xl font-bold text-slate-900 dark:text-white tracking-wider">
+                        KYAW WIN KHANT<span class="text-sky-500 dark:text-cyan-400">.</span>
+                    </div>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed max-w-sm">
+                        Building scalable web applications, robust mobile solutions, and automated cloud deployments with precision and efficiency.
+                    </p>
+                    <div class="flex items-center gap-3 pt-2">
+                        <a href="https://github.com" target="_blank" class="w-9 h-9 flex items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all">
+                            <i class="fa-brands fa-github text-sm"></i>
+                        </a>
+                        <a href="https://linkedin.com" target="_blank" class="w-9 h-9 flex items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all">
+                            <i class="fa-brands fa-linkedin-in text-sm"></i>
+                        </a>
+                        <a href="mailto:kyawwinkhant079@gmail.com" class="w-9 h-9 flex items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all">
+                            <i class="fa-regular fa-envelope text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Col 2: Navigation Links -->
+                <div>
+                    <h3 class="text-xs font-semibold text-slate-900 dark:text-slate-200 uppercase tracking-wider mb-4">Quick Links</h3>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#about" class="text-slate-600 dark:text-slate-400 hover:text-sky-500 dark:hover:text-cyan-400 transition-colors">About Me</a></li>
+                        <li><a href="#projects" class="text-slate-600 dark:text-slate-400 hover:text-sky-500 dark:hover:text-cyan-400 transition-colors">Featured Projects</a></li>
+                        <li><a href="#skills" class="text-slate-600 dark:text-slate-400 hover:text-sky-500 dark:hover:text-cyan-400 transition-colors">Tech Stack</a></li>
+                        <li><a href="#contact" class="text-slate-600 dark:text-slate-400 hover:text-sky-500 dark:hover:text-cyan-400 transition-colors">Get In Touch</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Tech Stack Badges -->
+                <div>
+                    <h3 class="text-xs font-semibold text-slate-900 dark:text-slate-200 uppercase tracking-wider mb-4">Core Stack</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 text-xs font-medium bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 rounded-md">Node.js</span>
+                        <span class="px-2.5 py-1 text-xs font-medium bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 rounded-md">PHP MVC</span>
+                        <span class="px-2.5 py-1 text-xs font-medium bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 rounded-md">Android (Java)</span>
+                        <span class="px-2.5 py-1 text-xs font-medium bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 rounded-md">Docker</span>
+                        <span class="px-2.5 py-1 text-xs font-medium bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 rounded-md">Kubernetes</span>
+                        <span class="px-2.5 py-1 text-xs font-medium bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 rounded-md">Nginx</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="pt-8 border-t border-slate-200 dark:border-slate-800/40 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-500">
+                <p>&copy; 2026 Kyaw Win Khant. All rights reserved.</p>
+                <p class="flex items-center gap-1">
+                    Designed & Built with <i class="fa-solid fa-heart text-red-500/80 text-[10px]"></i> for Engineering Excellence
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        lucide.createIcons();
+
+        // Dark / Light Mode Toggle Logic
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const htmlElement = document.documentElement;
+
+        themeToggleBtn.addEventListener('click', () => {
+            if (htmlElement.classList.contains('dark')) {
+                htmlElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                htmlElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+
+        // Mobile Menu Drawer Logic
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenuCloseBtn = document.getElementById('mobile-menu-close');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuBackdrop = document.getElementById('mobile-menu-backdrop');
+        const mobileMenuContent = document.getElementById('mobile-menu-content');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        function openMobileMenu() {
+            mobileMenu.classList.remove('pointer-events-none', 'invisible');
+            mobileMenu.classList.add('opacity-100');
+            mobileMenuContent.classList.remove('translate-x-full');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMobileMenu() {
+            mobileMenu.classList.add('pointer-events-none');
+            mobileMenu.classList.remove('opacity-100');
+            mobileMenuContent.classList.add('translate-x-full');
+            document.body.style.overflow = '';
+            setTimeout(() => {
+                mobileMenu.classList.add('invisible');
+            }, 300);
+        }
+
+        mobileMenuBtn.addEventListener('click', openMobileMenu);
+        mobileMenuCloseBtn.addEventListener('click', closeMobileMenu);
+        mobileMenuBackdrop.addEventListener('click', closeMobileMenu);
+
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', closeMobileMenu);
+        });
+
+        // GSAP Scroll Animations
+        document.addEventListener("DOMContentLoaded", () => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            gsap.fromTo(".gsap-hero", 
+                { y: 50, opacity: 0 },
+                { y: 0, opacity: 1, duration: 1.2, ease: "power3.out", delay: 0.1 }
+            );
+
+            gsap.fromTo(".gsap-skill-header", 
+                { y: 40, opacity: 0 },
+                { 
+                    y: 0, opacity: 1, duration: 0.8, ease: "power2.out",
+                    scrollTrigger: { trigger: "#skills", start: "top 85%", toggleActions: "play none none none" }
+                }
+            );
+
+            gsap.fromTo(".gsap-skill-card", 
+                { y: 50, opacity: 0 },
+                { 
+                    y: 0, opacity: 1, duration: 0.8, stagger: 0.15, ease: "power2.out",
+                    scrollTrigger: { trigger: "#skills", start: "top 75%", toggleActions: "play none none none" }
+                }
+            );
+
+            gsap.fromTo(".gsap-project-header", 
+                { y: 40, opacity: 0 },
+                { 
+                    y: 0, opacity: 1, duration: 0.8, ease: "power2.out",
+                    scrollTrigger: { trigger: "#projects", start: "top 85%", toggleActions: "play none none none" }
+                }
+            );
+
+            gsap.fromTo(".gsap-project-card", 
+                { y: 50, opacity: 0 },
+                { 
+                    y: 0, opacity: 1, duration: 0.8, stagger: 0.15, ease: "power2.out",
+                    scrollTrigger: { trigger: "#projects", start: "top 75%", toggleActions: "play none none none" }
+                }
+            );
+
+            gsap.fromTo(".gsap-contact", 
+                { scale: 0.9, opacity: 0, y: 30 },
+                { 
+                    scale: 1, opacity: 1, y: 0, duration: 0.8, ease: "power3.out",
+                    scrollTrigger: { trigger: "#contact", start: "top 85%", toggleActions: "play none none none" }
+                }
+            );
+        });
+    </script>
+</body>
+</html>
