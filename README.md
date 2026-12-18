@@ -1,6 +1,6 @@
 # Kyaw Win Khant — Portfolio
 
-Personal portfolio website for **Kyaw Win Khant** (IT Major Student, Co-Founder, Full-Stack Developer & DevOps Engineer), built as a single-file responsive web page with dark/light mode support and scroll animations.
+Personal portfolio website for **Kyaw Win Khant** (IT Major Student, Full-Stack Developer & DevOps Engineer), built as a single-file responsive web page with dark/light mode support and scroll animations.
 
 ## Overview
 
@@ -22,7 +22,6 @@ Personal portfolio website for **Kyaw Win Khant** (IT Major Student, Co-Founder,
 - Retrofit & OkHttp
 - Room DB
 - Tailwind CSS
-- React Native
 
 ### DevOps & System Administration
 - Linux (Ubuntu WSL)
@@ -30,13 +29,13 @@ Personal portfolio website for **Kyaw Win Khant** (IT Major Student, Co-Founder,
 - GitHub Actions
 - Nginx
 - Terraform
-- Minikube / Kubernetes
+- Minikube / Kubernetes 
 
 ## Featured Projects
 
 1. **Event QR Ticket System** *(Live Production Project)*  
    Sequential single-use ticket QR generation, mobile barcode scanner verification, single-scan validation, and real-time transaction logging to MySQL.  
-   `PHP` · `JavaScript Scanner` · `MySQL`
+   `PHP` · `Android App Scanner` · `MySQL`
 
 2. **GMA Corporate Portal** *(In Real Use Now)*  
    Corporate web portal for Golden Myanmar Alliance with glassmorphism UI, dynamic routing, and custom backend management tools.  
@@ -48,7 +47,7 @@ Personal portfolio website for **Kyaw Win Khant** (IT Major Student, Co-Founder,
 
 4. **Smart POS System**  
    Native Android Point of Sale app handling inventory distribution, transactions, and local Room DB to PHP REST API sync.  
-   `Android (Java)` · `Room DB` · `PHP REST API`
+   `Android (Java)` · `MySQL` · `PHP REST API`
 
 ## UI & Features Included in `portfolio.html`
 
